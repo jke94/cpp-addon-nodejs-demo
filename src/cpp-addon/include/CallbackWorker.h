@@ -1,12 +1,17 @@
-#include <napi.h>
+#ifndef CALLBACKWORKER_H
+#define CALLBACKWORKER_H
 
-class CallbackWorker : public Napi::AsyncWorker 
-{
-    private:
-        int result;    
-    
-    public:
-        CallbackWorker(Napi::Function& callback);
-        void Execute() override;
-        void OnOK() override;
+#include "napi.h"
+
+class CallbackWorker final : public Napi::AsyncWorker 
+{  
+public:
+    CallbackWorker(Napi::Function& callback);
+    void Execute() override;
+    void OnOK() override;
+
+private:
+    int result;
 };
+
+#endif // CALLBACKWORKER_H

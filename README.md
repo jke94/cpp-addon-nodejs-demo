@@ -1,6 +1,6 @@
 # cpp-addon-nodejs-demo
 
-C/C++ addons with N-API (Node-API). This code has been developed for Windows using Node.js v26.15.1 (LTS).
+C/C++ addons with node-addon-api. This code has been developed for Windows using Node.js v26.15.1 (LTS).
 
 The project targets Node.js 26.x. Install a current Node.js 26 LTS release before building.
 

@@ -11,52 +11,24 @@
 
 namespace demoaddon 
 {
-    NODE_API_MODULE(addon, Init);
-
-    Napi::Object Init(Napi::Env env, Napi::Object exports) 
-    {
-        exports.Set(
-            Napi::String::New(env, "createObject"),
-            Napi::Function::New(env, CreateObject)
-        );
-        exports.Set(
-            Napi::String::New(env, "sayHello"),
-            Napi::Function::New(env, SayHello)
-        );
-        exports.Set(
-            Napi::String::New(env, "sayGoodbye"),
-            Napi::Function::New(env, SayGoodbye)
-        );
-        exports.Set(
-            Napi::String::New(env, "myPropertyStr"),
-            Napi::String::New(env, "TheValueOfTheProperty")
-        );
-        exports.Set(
-            Napi::String::New(env, "myPropertyNumber"),
-            Napi::Number::New(env, 1994)
-        );
-        exports.Set(
-            Napi::String::New(env, "startAsyncWork"),
-            Napi::Function::New(env, StartAsyncWork)
-        );
-        exports.Set(
-            Napi::String::New(env, "startAsyncWorker"), 
-            Napi::Function::New(env, StartAsyncWorker)
-        );
-
-        return exports;
-    }
-
     Napi::Object SayGoodbye(const Napi::CallbackInfo& info) 
     {
+        Napi::Env env = info.Env();
+        if (info.Length() < 1 || !info[0].IsString())
+        {
+            NAPI_THROW(
+                Napi::TypeError::New(env, "Expected a string argument"),
+                Napi::Object()
+            );
+        }
+
         std::shared_ptr<IGoodbye> goodbye = std::make_shared<Goodbye>();
 
-        Napi::Env env = info.Env();
         Napi::Object obj = Napi::Object::New(env);
 
         obj.Set(
-            Napi::String::New( env, "msg"),         // Property name.
-            goodbye->sayGoodbye(info[0].ToString()) // Property value.
+            Napi::String::New(env, "msg"),         // Property name.
+            goodbye->sayGoodbye(info[0].As<Napi::String>().Utf8Value()) // Property value.
         );
 
         return obj;
@@ -64,14 +36,22 @@ namespace demoaddon
 
     Napi::Object SayHello(const Napi::CallbackInfo& info) 
     {
+        Napi::Env env = info.Env();
+        if (info.Length() < 1 || !info[0].IsString())
+        {
+            NAPI_THROW(
+                Napi::TypeError::New(env, "Expected a string argument"),
+                Napi::Object()
+            );
+        }
+
         std::shared_ptr<IGreeting> greeting = std::make_shared<Greeting>();
 
-        Napi::Env env = info.Env();
         Napi::Object obj = Napi::Object::New(env);
 
         obj.Set(
             Napi::String::New(env, "msg"),          // Property name.
-            greeting->sayHello(info[0].ToString())  // Property value.
+            greeting->sayHello(info[0].As<Napi::String>().Utf8Value())  // Property value.
         );
 
         return obj;
@@ -80,13 +60,21 @@ namespace demoaddon
     Napi::Object CreateObject(const Napi::CallbackInfo& info) 
     {
         Napi::Env env = info.Env();
+        if (info.Length() < 1 || !info[0].IsString())
+        {
+            NAPI_THROW(
+                Napi::TypeError::New(env, "Expected a string argument"),
+                Napi::Object()
+            );
+        }
+
         Napi::Object obj = Napi::Object::New(env);
 
         // A. Create property 'content' and assign value.
 
         obj.Set(
             Napi::String::New(env, "content"), 
-            info[0].ToString()
+            info[0].As<Napi::String>()
         );
 
         // B.Create property 'created_at' and assign value.
@@ -139,5 +127,41 @@ namespace demoaddon
         worker->Queue();
         
         return env.Undefined();
-    }    
+    }
+
+    Napi::Object Init(Napi::Env env, Napi::Object exports) 
+    {
+        exports.Set(
+            Napi::String::New(env, "createObject"),
+            Napi::Function::New(env, CreateObject)
+        );
+        exports.Set(
+            Napi::String::New(env, "sayHello"),
+            Napi::Function::New(env, SayHello)
+        );
+        exports.Set(
+            Napi::String::New(env, "sayGoodbye"),
+            Napi::Function::New(env, SayGoodbye)
+        );
+        exports.Set(
+            Napi::String::New(env, "myPropertyStr"),
+            Napi::String::New(env, "TheValueOfTheProperty")
+        );
+        exports.Set(
+            Napi::String::New(env, "myPropertyNumber"),
+            Napi::Number::New(env, 1994)
+        );
+        exports.Set(
+            Napi::String::New(env, "startAsyncWork"),
+            Napi::Function::New(env, StartAsyncWork)
+        );
+        exports.Set(
+            Napi::String::New(env, "startAsyncWorker"), 
+            Napi::Function::New(env, StartAsyncWorker)
+        );
+
+        return exports;
+    }
+
+    NODE_API_MODULE(addon, Init);
 }
