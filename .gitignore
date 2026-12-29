@@ -163,7 +163,7 @@ dist
 .pnp.*
 
 # Binaries
-demoaddon/build/
+build/
 
 # Visual Studio Code Folders.
 .vscode/

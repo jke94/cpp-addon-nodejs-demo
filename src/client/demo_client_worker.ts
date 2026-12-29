@@ -1,6 +1,6 @@
 // demo_client_worker.ts
 
-const addon = require('./demoaddon/build/Release/demoaddon.node')
+var addon = require('../../build/Release/demoaddon.node')
 
 type Callback = (err: Error | null, result?: number) => void;
 

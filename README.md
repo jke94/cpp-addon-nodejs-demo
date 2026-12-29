@@ -17,38 +17,23 @@ npm install
 From base repository folder:
 
 ```
-npm run build --prefix .\demoaddon 
+npm run build
 ```
 
-## C. Run javascript demo client.
-
-From base repository folder:
-
-```
-node .\demo_client_message_worker.js
-```
-```
-node .\demo_client_worker.js
-```
-```
-node .\demo_client.js
-```
-
-## D. Run typescript demo client.
+## C. Run typescript demo client.
 
 From base repository folder:
 
 ```
-node .\demo_client_message_worker.ts
+node .\src\client\demo_client_message_worker.ts
 ```
 ```
-node .\demo_client_worker.ts
+node .\src\client\demo_client_worker.ts
 ```
 ```
-node .\demo_client.ts
+node .\src\client\demo_client.ts
 ```
 
-
-## E. Useful links
+## D. Useful links
 
 - [Node.js v26 documentation](https://nodejs.org/docs/latest-v26.x/api/addons.html)
