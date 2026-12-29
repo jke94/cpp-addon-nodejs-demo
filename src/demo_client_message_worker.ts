@@ -1,6 +1,6 @@
 // demo_client_message_worker.ts
 
-var addon = require('./demoaddon/build/Release/demoaddon.node')
+var addon = require('../build/Release/demoaddon.node')
 
 type Callback = (err: Error | null) => void;
 type ProgressCallback = (message: string) => void;

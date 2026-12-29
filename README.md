@@ -17,19 +17,13 @@ npm install
 From base repository folder:
 
 ```
-npm run build --prefix .\demoaddon 
+npm run build
 ```
 
 ## C. Run javascript demo client.
 
 From base repository folder:
 
-```
-node .\demo_client_message_worker.js
-```
-```
-node .\demo_client_worker.js
-```
 ```
 node .\demo_client.js
 ```
@@ -39,13 +33,13 @@ node .\demo_client.js
 From base repository folder:
 
 ```
-node .\demo_client_message_worker.ts
+node .\src\demo_client_message_worker.ts
 ```
 ```
-node .\demo_client_worker.ts
+node .\src\demo_client_worker.ts
 ```
 ```
-node .\demo_client.ts
+node .\src\demo_client.ts
 ```
 
 

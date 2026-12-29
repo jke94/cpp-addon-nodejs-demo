@@ -1,6 +1,6 @@
 // demo_client.js
 
-var addon = require('./demoaddon/build/Release/demoaddon.node')
+var addon = require('./build/Release/demoaddon.node')
 console.log(addon)
 
 var obj1 = addon.createObject('hello')
