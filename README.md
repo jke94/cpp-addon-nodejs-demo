@@ -25,16 +25,15 @@ npm run build
 From base repository folder:
 
 ```
-node .\src\demo_client_message_worker.ts
+node .\src\client\demo_client_message_worker.ts
 ```
 ```
-node .\src\demo_client_worker.ts
+node .\src\client\demo_client_worker.ts
 ```
 ```
-node .\src\demo_client.ts
+node .\src\client\demo_client.ts
 ```
 
-
-## E. Useful links
+## D. Useful links
 
 - [Node.js v26 documentation](https://nodejs.org/docs/latest-v26.x/api/addons.html)
