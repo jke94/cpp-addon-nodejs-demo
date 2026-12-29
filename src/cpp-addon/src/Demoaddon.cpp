@@ -22,13 +22,13 @@ namespace demoaddon
             );
         }
 
-        std::shared_ptr<IGoodbye> goodbye = std::make_shared<Goodbye>();
+        Goodbye goodbye;
 
         Napi::Object obj = Napi::Object::New(env);
 
         obj.Set(
             Napi::String::New(env, "msg"),         // Property name.
-            goodbye->sayGoodbye(info[0].As<Napi::String>().Utf8Value()) // Property value.
+            goodbye.sayGoodbye(info[0].As<Napi::String>().Utf8Value()) // Property value.
         );
 
         return obj;
@@ -45,13 +45,13 @@ namespace demoaddon
             );
         }
 
-        std::shared_ptr<IGreeting> greeting = std::make_shared<Greeting>();
+        Greeting greeting;
 
         Napi::Object obj = Napi::Object::New(env);
 
         obj.Set(
             Napi::String::New(env, "msg"),          // Property name.
-            greeting->sayHello(info[0].As<Napi::String>().Utf8Value())  // Property value.
+            greeting.sayHello(info[0].As<Napi::String>().Utf8Value())  // Property value.
         );
 
         return obj;
@@ -103,8 +103,14 @@ namespace demoaddon
         }
 
         Napi::Function callback = info[0].As<Napi::Function>();
-        CallbackWorker* worker = new CallbackWorker(callback);
+        auto worker = std::make_unique<CallbackWorker>(callback);
         worker->Queue();
+        if (env.IsExceptionPending())
+        {
+            return env.Null();
+        }
+
+        worker.release(); // AsyncWorker destroys itself after the work completes.
         return env.Undefined();
     }
 
@@ -123,9 +129,14 @@ namespace demoaddon
 
         Napi::Function callback = info[0].As<Napi::Function>();
         Napi::Function progressCallback = info[1].As<Napi::Function>();
-        MessageWorker* worker = new MessageWorker(callback, progressCallback);
+        auto worker = std::make_unique<MessageWorker>(callback, progressCallback);
         worker->Queue();
+        if (env.IsExceptionPending())
+        {
+            return env.Null();
+        }
         
+        worker.release(); // AsyncWorker destroys itself after the work completes.
         return env.Undefined();
     }
 
