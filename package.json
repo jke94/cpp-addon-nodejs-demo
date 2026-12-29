@@ -1,10 +1,13 @@
 {
   "devDependencies": {
-    "@types/node": "^20.2.5"
+    "@types/node": "^26.0.0"
   },
   "dependencies": {
     "node-addon-api": "^8.0.0",
-    "node-gyp": "^10.1.0",
+    "node-gyp": "^13.2.0",
     "ts-node": "^10.9.1"
+  },
+  "engines": {
+    "node": "^26.0.0"
   }
 }
