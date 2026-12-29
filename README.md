@@ -20,15 +20,7 @@ From base repository folder:
 npm run build
 ```
 
-## C. Run javascript demo client.
-
-From base repository folder:
-
-```
-node .\demo_client.js
-```
-
-## D. Run typescript demo client.
+## C. Run typescript demo client.
 
 From base repository folder:
 
