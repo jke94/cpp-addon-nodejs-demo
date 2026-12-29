@@ -3,7 +3,11 @@
   "version": "0.0.1",
   "author": "jke94",
   "description": "A demo client for the C++ addon",
-  "publisher": "https://github.com/jke94/cpp-addon-nodejs-demo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jke94/cpp-addon-nodejs-demo"
+  },
+  "license": "MIT",
   "devDependencies": {
     "@types/node": "^26.0.0",
     "node-addon-api": "^8.0.0",
